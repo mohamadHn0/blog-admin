@@ -13,7 +13,7 @@ function App() {
 
   const handleCreatePost = (e) => {
     e.preventDefault()
-    fetch('http://localhost:3000/posts', {
+    fetch('https://onrender.com/posts', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -32,7 +32,7 @@ function App() {
 
   useEffect(() => {
     if (token) {
-      fetch('http://localhost:3000/posts/all', {
+      fetch('https://onrender.com/posts/all', {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -44,7 +44,7 @@ function App() {
 
   function handleLogin(e) {
     e.preventDefault()
-    fetch('http://localhost:3000/login', {
+    fetch('https://onrender.com/login', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -63,7 +63,7 @@ function App() {
   }
 
   const togglePublish = (post) => {
-    fetch(`http://localhost:3000/posts/${post.id}`, {
+    fetch(`https://onrender.com/posts/${post.id}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -77,7 +77,7 @@ function App() {
     })
   }
   function deletePost(postId) {
-    fetch(`http://localhost:3000/posts/${postId}`, {
+    fetch(`https://onrender.com/posts/${postId}`, {
       method: 'DELETE',
       headers: {
         'Authorization': `Bearer ${token}`
@@ -89,7 +89,7 @@ function App() {
     })
   }
   function deleteComment(postId, commentId) {
-    fetch(`http://localhost:3000/posts/${postId}/comments/${commentId}`, {
+    fetch(`https://onrender.com/posts/${postId}/comments/${commentId}`, {
       method: 'DELETE',
       headers: {
         'Authorization': `Bearer ${token}`
